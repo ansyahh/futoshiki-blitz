@@ -7,7 +7,6 @@ from os.path import join
 # row/column singletons and inequality bounds, hidden-single scans,
 # then branching on the cell with the fewest remaining values.
 
-POP = [bin(i).count("1") for i in range(256)]
 LOWBIT_VALUE = [0] * 256
 for _v in range(1, 9):
     LOWBIT_VALUE[1 << (_v - 1)] = _v
@@ -116,7 +115,7 @@ def solve_puzzle(n, givens, edges):
         for i in range(cells):
             m = masks[i]
             if m & (m - 1):
-                p = POP[m]
+                p = m.bit_count()
                 if p < best_pop:
                     best_pop = p
                     best = i
